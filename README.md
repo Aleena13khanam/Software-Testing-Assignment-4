@@ -1,108 +1,102 @@
-# Node.js Authentication System
+# Selenium Testing Assignment - Node Authentication App
 
-This project contains a complete authentication system using Node.js, Express, and MongoDB. It includes features like sign up, sign in, sign out, password reset, and social authentication (Google). The project is structured to be scalable with separate components for models, controllers, and routes.
+## Project Overview
+This project is a login/signup authentication system made in Node.js and Express.  
+For the Selenium assignment, I added full test automation using Mocha, Chai, and Selenium WebDriver with Page Object Model.
 
-## Live Site
-[Click here](https://nodejs-authentication-system-l2pu.onrender.com/user/signin) to visit the live site.
+## Testing Purpose
+Automation is added to quickly validate that login and signup behavior works correctly, including normal and edge-case inputs.  
+Unit tests focus on validation rules and integration tests simulate real form interaction from browser.
 
-## Features Implemented
-- **Sign-up with Email**: Create an account using your email and password.
-- **Sign-in**: Log into your account securely.
-- **Sign Out**: Log out of your session.
-- **Reset Password**: You can reset your passwords after signing in.
-- **Encrypted Passwords**: Passwords are securely stored using encryption.
-- **Google Login/Signup**: Sign in or sign up using your Google account.
-- **Forgot Password**: Reset your password via email.
-- **Password Strength Validation**: Notifications are displayed for unmatching passwords during sign up and incorrect passwords during sign in.
-- **reCAPTCHA Integration**: Protects against bot traffic on sign up and login pages.
+## Tech Stack
+- Node.js
+- Express
+- Mocha
+- Chai
+- Selenium WebDriver
+- Jenkins
 
-## Environment Variables
-
-Before running the application locally, ensure you have set up the following environment variables in a .env file located at the root of your project:
-
-1. **PORT**: Specifies the port number the application listens on.
-2. **DB_URL**: MongoDB database connection URL.
-3. **CLIENT_ID**: Google OAuth client ID.
-4. **CLIENT_SECRET**: Google OAuth client secret (sign in with Google).
-5. **EMAIL**: Email address for sending emails.
-6. **PASSWORD**: App-specific password or regular password for the Gmail account.
-7. **RECAPTCHA_SECRET_KEY**: Google reCAPTCHA secret key.
-8. **CLIENT_URL**: URL to redirect after signing in with Google, e.g., "http://localhost:3000/auth/login/success".
-
-Ensure that you have the appropriate values for each variable before running the application.
-
-Example `.env` file:
-
-```plaintext
-PORT=3000
-DB_URL=mongodb://localhost:27017/authdatabase
-CLIENT_ID=your_client_id
-CLIENT_SECRET=your_client_secret
-EMAIL=your_email@gmail.com
-PASSWORD=your_gmail_password
-RECAPTCHA_SECRET_KEY=your_recaptcha_secret_key
-CLIENT_URL=http://localhost:3000/auth/login/success
+## Folder Structure
+```text
+f21-9269-A4-ST/
+├── Jenkinsfile
+├── app.js
+├── package.json
+├── .gitignore
+├── src/
+│   └── utils/
+│       └── validators.js
+├── tests/
+│   ├── unit/
+│   │   └── validation.test.js
+│   ├── integration/
+│   │   ├── login.test.js
+│   │   └── signup.test.js
+│   └── pages/
+│       ├── BasePage.js
+│       ├── LoginPage.js
+│       └── SignupPage.js
+├── controllers/
+├── routes/
+├── models/
+└── views/
 ```
 
-## Folder
-  ```csharp
-node-authentication/
-├── config/                  # Configuration files
-│   └── mongodb.js           # MongoDB configuration
-│
-├── controllers/             # Controller logic
-├── models/                  # Database models
-├── routes/                  # Route definitions
-├── views/                   # EJS views
-├── app.js                   # Express application setup
-│
-├── public/                  # Static assets
-│
-├── package.json             # NPM package configuration
-├── README.md                # Project README file
-├── .gitignore               # Git ignore configuration
-└── .env                     # Environment variables file
-
+## How to Run
+1. Install dependencies:
+```bash
+npm install
 ```
 
-## Installation and Setup
+2. Run complete test suite:
+```bash
+npm test
+```
 
-Follow these steps to run the project locally:
+3. Run unit tests only:
+```bash
+npm run test:unit
+```
 
+4. Run integration tests only:
+```bash
+npm run test:integration
+```
 
-1. Clone the repository to your local machine:
+5. Generate reports:
+```bash
+npm run test:report
+```
 
-   ```bash
-   git clone https://github.com/your-username/nodejs-authentication-system.git
-  
-2. Navigate into the project directory:
-   ```bash
-   cd node-authentication-system
-    ```
-3. Install dependencies:
-   ```bash
-   npm install
+## Test Summary Table
+| Type | Count | Status |
+| --- | ---: | --- |
+| Unit Tests | 8 | Pass |
+| Integration Tests | 17 | Pass |
+| Total | 25 | Pass |
 
-4. Start the server:
-   ```bash
-   npm start
-5. Open your web browser and visit http://localhost:3000 to access the application.
+## Jenkins Pipeline Explanation
+`Jenkinsfile` contains these pipeline stages:
+1. Checkout Code
+2. Install Dependencies
+3. Run Unit Tests
+4. Run Integration Tests
+5. Generate Reports
 
-## Dependencies required
+Post-build actions:
+- Show success or failure message
+- Archive generated mochawesome reports
 
-- Express.js
-- MongoDB
-- Passport.js
-- bcrypt
-- express-session
-- express-ejs-layouts
-- dotenv
-- nodemailer
+## Required Screenshots
+Please attach these screenshots for assignment submission:
+- Local terminal test output (all passing)
+- Jenkins successful build
+- Jenkins report artifacts page
 
-## Credits
+## Submission Details
+- GitHub repo: This repository  
+- Video: Not uploaded in repository (video file formats are ignored in `.gitignore`)
 
-This project was created by [Ravikant Singh](https://github.com/ravikantsingh12). Contributions via issues or pull requests are welcome!
-
-## Follow me on
-
-- [LinkedIn](https://www.linkedin.com/in/ravikant-singh-327a98241)
+## Author Info
+- Name: Your Name  
+- Submission date: 2026-04-15

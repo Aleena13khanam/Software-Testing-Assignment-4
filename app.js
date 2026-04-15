@@ -13,6 +13,7 @@ import authrouter from "./routes/authRoutes.js"; // Importing authentication rou
 
 dotenv.config(); // Loading environment variables from .env file
 const app = express(); // Initializing express application
+const appPort = process.env.PORT || 3000;
 
 //SESSION
 app.use(
@@ -32,20 +33,22 @@ app.use(bodyParser.json());
 app.use(passport.initialize());
 app.use(passport.session());
 
-passport.use(
-  new GoogleStrategy(
-    {
-      clientID: process.env.CLIENT_ID,
-      clientSecret: process.env.CLIENT_SECRET,
-      callbackURL:
-        "https://nodejs-authentication-system-l2pu.onrender.com/auth/google/callback",
-      scope: ["profile", "email"],
-    },
-    function (accessToken, refreshToken, profile, callback) {
-      callback(null, profile);
-    }
-  )
-);
+if (process.env.NODE_ENV !== "test") {
+  passport.use(
+    new GoogleStrategy(
+      {
+        clientID: process.env.CLIENT_ID,
+        clientSecret: process.env.CLIENT_SECRET,
+        callbackURL:
+          "https://nodejs-authentication-system-l2pu.onrender.com/auth/google/callback",
+        scope: ["profile", "email"],
+      },
+      function (accessToken, refreshToken, profile, callback) {
+        callback(null, profile);
+      }
+    )
+  );
+}
 
 passport.serializeUser((user, done) => {
   done(null, user);
@@ -61,7 +64,9 @@ app.use(ejsLayouts); // Use base template
 app.set("views", path.join(path.resolve(), "views")); // Define template directory
 
 // DB Connection
-connectUsingMongoose();
+if (process.env.NODE_ENV !== "test") {
+  connectUsingMongoose();
+}
 
 //ROUTES
 app.get("/", (req, res) => {
@@ -72,6 +77,6 @@ app.use("/auth", authrouter);
 app.use(express.static("public"));
 
 //LISTEN
-app.listen(process.env.PORT, () => {
-  console.log(`Server is running on port ${process.env.PORT}`);
+app.listen(appPort, () => {
+  console.log(`Server is running on port ${appPort}`);
 });

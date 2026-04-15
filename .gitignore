@@ -1,0 +1,13 @@
+node_modules/
+.env
+mochawesome-report/
+mochawesome*.json
+mochawesome*.html
+test-results/
+
+# videos are not allowed in this repo
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm

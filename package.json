@@ -5,8 +5,13 @@
   "main": "app.js",
   "type": "module",
   "scripts": {
-    "start": "nodemon app.js",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node app.js",
+    "dev": "nodemon app.js",
+    "test": "npm run test:unit && npm run test:integration",
+    "test:unit": "cross-env NODE_ENV=test mocha tests/unit/**/*.test.js --reporter mochawesome",
+    "test:integration:run": "cross-env NODE_ENV=test mocha tests/integration/**/*.test.js --timeout 30000 --reporter mochawesome",
+    "test:integration": "cross-env NODE_ENV=test start-server-and-test start http://localhost:3000 test:integration:run",
+    "test:report": "cross-env NODE_ENV=test mocha tests/**/*.test.js --reporter mochawesome"
   },
   "author": "Ravikant Singh",
   "license": "ISC",
@@ -24,5 +29,14 @@
     "passport": "^0.7.0",
     "passport-google-oauth20": "^2.0.0",
     "path": "^0.12.7"
+  },
+  "devDependencies": {
+    "chai": "^6.2.2",
+    "chromedriver": "^147.0.2",
+    "cross-env": "^10.1.0",
+    "mocha": "^11.7.5",
+    "mochawesome": "^7.1.4",
+    "selenium-webdriver": "^4.43.0",
+    "start-server-and-test": "^3.0.2"
   }
 }
